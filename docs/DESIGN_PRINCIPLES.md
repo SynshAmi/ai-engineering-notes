@@ -10,11 +10,14 @@ The site should feel like a well-kept Notion page: calm, quiet and focused on th
 
 We get this by restyling VitePress's default theme through CSS variables in `.vitepress/theme/style.css`, not by building new layouts.
 
+**Signature detail:** chapter numbers are set in small, muted monospace (`01`–`10`) in the sidebar, on the home page and in the previous/next links. It is the one recurring detail; don't add others.
+
 ## Typography
 
 - **System font stack** for text (as Notion uses), with no web-font downloads. A monospace system stack for code.
 - Body text around 16 px with a line height of about 1.7. Lines stay around 65–75 characters long (VitePress's content width).
-- Clear but restrained heading scale: `#` for the chapter title, `##` for sections, `###` for sub-ideas. Headings use weight and spacing for hierarchy rather than large size jumps or colour.
+- Clear but restrained heading scale: `#` 30 px, `##` 22 px, `###` 18 px, all at weight 600 (never heavier). Headings use spacing for hierarchy rather than large size jumps, rules or colour.
+- Sentence case for every label, including callout titles (`Tip`, `Warning`). No uppercase, letter-spaced labels.
 - Text colour is a soft near-black in light mode and a soft off-white in dark mode, never pure black or white.
 
 ## Spacing and hierarchy
@@ -22,13 +25,15 @@ We get this by restyling VitePress's default theme through CSS variables in `.vi
 - Generous vertical space between sections, tighter space within them, so the structure is visible at a glance.
 - One consistent spacing rhythm for paragraphs, lists, tables, code blocks and callouts.
 - Hierarchy comes from headings, whitespace and the sidebar. Avoid extra rules, boxes or badges.
-- The "Coming soon" status is a small, muted label, never a bright badge.
+- Unwritten chapters are muted in the sidebar. "Coming soon" appears only as small, muted text on the home page and as the notice on the stub page, never as a badge.
+- Spacing values sit on a 4 px grid.
 
 ## Colour and themes
 
-- Light theme: white background, warm-grey text, subtle grey surfaces for code, tables and callouts.
-- Dark theme: dark grey (not black) background, with the same restrained palette adapted for contrast.
-- A single muted accent colour for links and the active sidebar item only.
+- One warm-neutral ramp ("paper and ink") with three text roles: primary, secondary and muted.
+- Light theme: white page, a faintly warm sidebar (`#f8f7f4`), warm near-black text (`#32302c`), subtle warm-grey surfaces for code and callouts.
+- Dark theme: warm dark grey (`#1b1a19`, not black) with off-white text (`#e8e5df`).
+- A single muted ink-blue accent (`#2e5d8a` light, `#8db5dc` dark) for links and the active sidebar item only.
 - Callouts use soft tinted backgrounds rather than heavy borders.
 - Text and interactive elements meet WCAG AA contrast in both themes.
 - Every colour is a CSS variable defined for both themes, so nothing is styled for one theme only.
@@ -51,7 +56,7 @@ We get this by restyling VitePress's default theme through CSS variables in `.vi
 
 - Keep the interactions VitePress provides: theme toggle, search, collapsible sidebar, outline, previous/next links and `details` blocks.
 - Add an interaction only when it helps understanding (for example a step-through of a process), never for decoration.
-- Motion is minimal: short, subtle transitions on hover and expand only. No animated entrances, parallax or auto-playing effects.
+- Motion is minimal: 150 ms colour or background transitions on hover, with one easing curve. No animated entrances, scaling, parallax or auto-playing effects.
 
 ## Avoid
 
@@ -60,3 +65,7 @@ We get this by restyling VitePress's default theme through CSS variables in `.vi
 - Multiple accent colours, coloured headings, or heavy borders.
 - Extra navbar items, social links, footers with clutter, or pop-ups.
 - Any visual element that doesn't help someone read or revise the notes.
+
+## References
+
+Several of these rules (one neutral ramp with three text roles, one rarely used accent, weights of 600 or less, sentence-case labels, a 4 px grid, colour-only transitions, one signature detail) are adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0). Notion's reading pages are the reference for overall tone.

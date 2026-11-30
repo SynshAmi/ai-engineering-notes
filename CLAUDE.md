@@ -15,6 +15,7 @@ A personal VitePress knowledge base of revision notes for *AI Engineering* by Ch
 - Keep code minimal and use VitePress's built-in features. Add no dependency, component or config without a present need.
 - Never copy the book PDF, its text or its figures into the repository.
 - Work only on `main`. Commit or push only when asked.
+- On Windows, run npm scripts from `C:\...` (uppercase drive letter); a lowercase `c:\` working directory breaks `vitepress build`.
 
 ## Chapter updates
 

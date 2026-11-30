@@ -27,7 +27,7 @@ notes/
 │   ├── 08-dataset-engineering.md
 │   ├── 09-inference-optimization.md
 │   └── 10-architecture-and-user-feedback.md
-└── public/images/ch01 … ch10/                 # images used by each chapter
+└── public/images/chNN/                        # a chapter's images, created when it first needs one
 ```
 
 - The Markdown files are the source of truth. The site is always rebuilt from them; no content exists only in HTML or Vue.
@@ -43,7 +43,7 @@ The 10 chapters are defined once, in a `chapters` array in `.vitepress/config.mt
 { number: 6, title: 'RAG and Agents', slug: '06-rag-and-agents', ready: false }
 ```
 
-Both the sidebar and the home page chapter list are generated from this array, so a chapter's title and status only ever change in one place. Publishing a chapter means writing its file and setting `ready: true`. Chapters with `ready: false` are marked "Coming soon".
+Both the sidebar and the home page chapter list are generated from this array, so a chapter's title and status only ever change in one place. Publishing a chapter means writing its file and setting `ready: true`. Chapters with `ready: false` appear muted in the sidebar and are labelled "Coming soon" on the home page; their stub page carries the same notice.
 
 ## Rendering architecture
 
@@ -51,14 +51,15 @@ Both the sidebar and the home page chapter list are generated from this array, s
 notes/*.md ──► VitePress (markdown-it + Shiki + Vue) ──► static HTML/CSS/JS in .vitepress/dist
 ```
 
-- `.vitepress/config.mts` sets the site title, `srcDir: 'notes'`, clean URLs, the chapter list, the sidebar and search.
-- `.vitepress/theme/index.ts` extends the default theme, imports `style.css` and registers global components.
+- `.vitepress/config.mts` sets the site title, `srcDir: 'notes'`, clean URLs, the chapter list, the sidebar, search, sentence-case callout labels, the Mermaid hook, and a raised chunk-size warning limit (Mermaid's lazily loaded chunks are large by design).
+- `.vitepress/theme/index.ts` extends the default theme in its `theme-without-fonts` variant (so VitePress's bundled Inter font is never downloaded), imports `style.css` and registers the `Mermaid` component.
+- `notes/index.md` renders the home page chapter list from the `chapters` array with a short inline script.
 - Code blocks are highlighted at build time by Shiki, so highlighting adds no client-side JavaScript.
 - Built-in Markdown containers are used for callouts (`::: tip`, `::: warning`, `::: info`) and collapsible answers (`::: details`).
 
 ## Navigation
 
-- **Sidebar:** all 10 chapters in book order, numbered, with the current chapter highlighted. On mobile it collapses into a menu.
+- **Sidebar:** all 10 chapters in book order, with monospace numbers, unwritten chapters muted, and the current chapter in the accent colour. On mobile it collapses into a menu.
 - **Outline:** an "On this page" list of each chapter's `##` and `###` headings, shown on wide screens.
 - **Previous/next links** at the bottom of each chapter, in book order.
 - **Home page:** a short introduction and the chapter list with each chapter's status.
@@ -76,7 +77,7 @@ VitePress's built-in appearance switch: it follows the system setting by default
 Preference order, simplest first:
 
 1. **Markdown tables** for comparisons and trade-offs.
-2. **Mermaid** for flows, pipelines and simple architectures. A fenced code block marked `mermaid` is turned into a small `Mermaid.vue` component, which loads the Mermaid library only on pages that contain a diagram and re-renders when the theme changes.
+2. **Mermaid** for flows, pipelines and simple architectures. A fenced code block marked `mermaid` is turned into a small `Mermaid.vue` component, which loads the Mermaid library only on pages that contain a diagram, draws it with Mermaid's `base` theme using the site's own colour variables, and re-renders when the theme changes.
 3. **Images** (SVG preferred, PNG otherwise) for visuals Mermaid cannot express well. They must be my own drawings, never copied from the book.
 4. **Small Vue components** only when an interactive explanation clearly teaches something the options above cannot. Each one lives in `.vitepress/theme/components/` and serves a specific chapter's need.
 

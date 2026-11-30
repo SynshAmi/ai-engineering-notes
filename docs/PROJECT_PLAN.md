@@ -17,7 +17,7 @@ Build a personal knowledge base of revision notes for *AI Engineering* by Chip H
 
 - VitePress site with the default theme and light custom styling.
 - Home page: a short introduction and the list of all 10 chapters with their status.
-- Sidebar listing all 10 chapters with their book titles; unwritten chapters are marked "Coming soon".
+- Sidebar listing all 10 chapters with their book titles; unwritten chapters appear muted.
 - A stub page for each chapter containing only its title and a "Coming soon" notice, with no book content.
 - Light and dark themes, following the system setting with a manual toggle.
 - Built-in local search.
@@ -52,7 +52,7 @@ These are deliberately out of scope. Add one only when a real need appears, and 
 ## Definition of done for the base website
 
 - `npm install` and `npm run build` complete without errors or warnings.
-- All 10 chapters appear in the sidebar and on the home page with the correct book titles, and each is marked "Coming soon".
+- All 10 chapters appear in the sidebar and on the home page with the correct book titles; unwritten chapters are muted in the sidebar and marked "Coming soon" on the home page and on their own page.
 - Every chapter link resolves; no stub contains summaries or book content.
 - Search returns results and the light/dark toggle works, with no flash of the wrong theme on load.
 - A Mermaid diagram renders correctly in both themes, and pages without diagrams do not load Mermaid.

@@ -47,7 +47,7 @@ ai-engineering-notes/
 └── notes/                    # published site content
     ├── index.md              # home page with the chapter list
     ├── chapters/             # one file per chapter (01 to 10)
-    └── public/images/        # images, one folder per chapter (ch01 to ch10)
+    └── public/images/        # images, one folder per chapter (chNN), created when first needed
 ```
 
 Only `notes/` is published. `docs/`, `README.md` and `CLAUDE.md` are never part of the site.
@@ -71,6 +71,8 @@ npm run preview   # serve the built site locally to check it
 ```
 
 Run `npm run build` before every push: a failing build means a failed deployment.
+
+On Windows, run these commands from a path with an uppercase drive letter (`C:\...`). If the terminal's working directory starts with a lowercase `c:\` (as VS Code sometimes opens it), `vitepress build` fails with `Cannot read properties of undefined (reading 'imports')`. Cloudflare builds on Linux and is not affected.
 
 ## Chapter-update workflow
 

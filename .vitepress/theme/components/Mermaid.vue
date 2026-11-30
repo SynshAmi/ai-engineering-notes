@@ -1,0 +1,52 @@
+<script setup lang="ts">
+import { nextTick, onMounted, ref, watch } from 'vue'
+import { useData } from 'vitepress'
+
+const props = defineProps<{ code: string }>()
+const { isDark } = useData()
+const svg = ref('')
+const id = `mermaid-${Math.random().toString(36).slice(2)}`
+
+async function render() {
+  await nextTick() // let the theme class switch before reading colours
+  const { default: mermaid } = await import('mermaid')
+  const css = getComputedStyle(document.documentElement)
+  const v = (name: string) => css.getPropertyValue(name).trim()
+
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'base',
+    fontFamily: getComputedStyle(document.body).fontFamily,
+    themeVariables: {
+      darkMode: isDark.value,
+      background: v('--vp-c-bg'),
+      primaryColor: v('--vp-c-bg-soft'),
+      primaryTextColor: v('--vp-c-text-1'),
+      primaryBorderColor: v('--vp-c-border'),
+      lineColor: v('--vp-c-text-3'),
+      fontSize: '14px'
+    }
+  })
+  svg.value = (await mermaid.render(id, decodeURIComponent(props.code))).svg
+}
+
+onMounted(render)
+watch(isDark, render)
+</script>
+
+<template>
+  <div class="mermaid" v-html="svg" />
+</template>
+
+<style scoped>
+.mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0;
+}
+
+.mermaid :deep(svg) {
+  max-width: 100%;
+  height: auto;
+}
+</style>

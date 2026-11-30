@@ -59,6 +59,7 @@ The answer, in two or three sentences.
 - Use the simplest form that works, in this order: table, then Mermaid diagram, then image, then interactive component (see [ARCHITECTURE.md](ARCHITECTURE.md)).
 - Every diagram gets a one-line caption or a lead-in sentence saying what it shows.
 - Keep diagrams small: about 10 nodes or fewer. Split larger ones.
+- Prefer top-down flowcharts (`flowchart TD`). Left-to-right chains of more than about three nodes shrink to an unreadable size on phones.
 - Never copy figures, tables or screenshots from the book. Redraw ideas in my own form.
 - Check every visual in both light and dark themes.
 
