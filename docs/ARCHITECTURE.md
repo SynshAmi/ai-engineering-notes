@@ -52,15 +52,20 @@ notes/*.md ──► VitePress (markdown-it + Shiki + Vue) ──► static HTML
 ```
 
 - `.vitepress/config.mts` sets the site title, `srcDir: 'notes'`, clean URLs, the chapter list, the sidebar, search, sentence-case callout labels, the Mermaid hook, and a raised chunk-size warning limit (Mermaid's lazily loaded chunks are large by design).
-- `.vitepress/theme/index.ts` extends the default theme in its `theme-without-fonts` variant (so VitePress's bundled Inter font is never downloaded), imports `style.css` and registers the `Mermaid` component.
+- `.vitepress/theme/index.ts` extends the default theme in its `theme-without-fonts` variant (so VitePress's bundled Inter font is never downloaded), imports `style.css`, registers the `Mermaid` component, and places the two sidebar controls into the default layout's `nav-bar-content-before` and `layout-bottom` slots.
+- A short inline script in the config's `head` restores the saved sidebar width and collapsed state before the first paint.
 - `notes/index.md` renders the home page chapter list from the `chapters` array with a short inline script.
 - Code blocks are highlighted at build time by Shiki, so highlighting adds no client-side JavaScript.
 - Built-in Markdown containers are used for callouts (`::: tip`, `::: warning`, `::: info`) and collapsible answers (`::: details`).
 
 ## Navigation
 
-- **Sidebar:** all 10 chapters in book order, with monospace numbers, unwritten chapters muted, and the current chapter in the accent colour. On mobile it collapses into a menu.
-- **Outline:** an "On this page" list of each chapter's `##` and `###` headings, shown on wide screens.
+- **Sidebar:** all 10 chapters in book order, with monospace numbers, unwritten chapters slightly muted, and neutral rounded row highlights for hover and the current chapter. VitePress colours its hover and active states with `--vp-c-brand-*`, so `style.css` points those variables at the text colour and uses its own `--accent` for links and tips. On desktop (960 px and wider) it is anchored to the left edge at every screen width, and:
+  - `SidebarToggle.vue` hides and reopens it (a button at the start of the navbar, labelled for screen readers, with the content re-centring across the full width while hidden);
+  - `SidebarResizer.vue` is a drag handle on its right edge (220–420 px, default 272 px), also adjustable with the arrow keys when focused.
+
+  Both states live in the `--vp-sidebar-width` variable and a `sidebar-collapsed` class on `<html>`, and are remembered in `localStorage`. On mobile it collapses into VitePress's menu as before; the controls are hidden there.
+- **Outline:** an "On this page" list of each chapter's `##` and `###` headings, shown on wide screens. On pages with no such headings (the chapter stubs), the empty outline column is hidden so the text is centred.
 - **Previous/next links** at the bottom of each chapter, in book order.
 - **Home page:** a short introduction and the chapter list with each chapter's status.
 

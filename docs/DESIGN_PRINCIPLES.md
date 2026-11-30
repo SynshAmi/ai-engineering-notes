@@ -31,9 +31,10 @@ We get this by restyling VitePress's default theme through CSS variables in `.vi
 ## Colour and themes
 
 - One warm-neutral ramp ("paper and ink") with three text roles: primary, secondary and muted.
-- Light theme: white page, a faintly warm sidebar (`#f8f7f4`), warm near-black text (`#32302c`), subtle warm-grey surfaces for code and callouts.
-- Dark theme: warm dark grey (`#1b1a19`, not black) with off-white text (`#e8e5df`).
-- A single muted ink-blue accent (`#2e5d8a` light, `#8db5dc` dark) for links and the active sidebar item only.
+- Light theme: white page, a faintly warm sidebar (`#f8f7f4`), high-contrast warm near-black text (`#1d1c1a`), subtle warm-grey surfaces for code and callouts.
+- Dark theme: warm dark grey page (`#1b1a19`, not black), a slightly darker sidebar (`#161514`), and bright off-white text (`#f3f1ed`).
+- Interface states are neutral, in the style of ChatGPT: hover is a faint rounded row (black or white at 4–5%), and the current chapter a slightly stronger one (7–9%), with full-contrast text. No colour is used for hover or selection.
+- A single muted ink-blue accent (`#2e5d8a` light, `#8db5dc` dark) is reserved for links inside the notes and tip callouts.
 - Callouts use soft tinted backgrounds rather than heavy borders.
 - Text and interactive elements meet WCAG AA contrast in both themes.
 - Every colour is a CSS variable defined for both themes, so nothing is styled for one theme only.
@@ -47,7 +48,7 @@ We get this by restyling VitePress's default theme through CSS variables in `.vi
 
 ## Responsive layout
 
-- **Desktop:** sidebar, content and "On this page" outline in three columns.
+- **Desktop:** sidebar, content and "On this page" outline in three columns. The sidebar sits flush with the left edge with 20 px inner padding, aligned with the site title; wrapped chapter titles hang under the first line of the title, not under the number.
 - **Tablet:** the outline hides and content keeps a comfortable width.
 - **Mobile:** single column, sidebar in a menu, comfortable tap targets, no horizontal page scrolling (only tables and code scroll).
 - Check every layout change at about 375 px, 768 px and 1280 px widths.
@@ -55,6 +56,7 @@ We get this by restyling VitePress's default theme through CSS variables in `.vi
 ## Interactions
 
 - Keep the interactions VitePress provides: theme toggle, search, collapsible sidebar, outline, previous/next links and `details` blocks.
+- On desktop the sidebar can be hidden with a quiet icon button and resized by dragging its right edge. The edge shows only a thin neutral line on hover, focus or drag. Both choices are remembered.
 - Add an interaction only when it helps understanding (for example a step-through of a process), never for decoration.
 - Motion is minimal: 150 ms colour or background transitions on hover, with one easing curve. No animated entrances, scaling, parallax or auto-playing effects.
 

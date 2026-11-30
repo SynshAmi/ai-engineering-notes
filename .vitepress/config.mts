@@ -24,6 +24,17 @@ export default defineConfig({
   description: 'Personal revision notes on AI Engineering by Chip Huyen',
   cleanUrls: true,
 
+  // Restore the saved sidebar width and collapsed state before the first paint, so the layout doesn't jump.
+  head: [
+    [
+      'script',
+      {},
+      `try{var d=document.documentElement,w=+localStorage.getItem('sidebar-width');` +
+        `if(w>=220&&w<=420)d.style.setProperty('--vp-sidebar-width',w+'px');` +
+        `if(localStorage.getItem('sidebar-collapsed')==='true')d.classList.add('sidebar-collapsed')}catch(e){}`
+    ]
+  ],
+
   // Mermaid's lazily loaded chunks are large by design; they load only on pages with a diagram.
   vite: { build: { chunkSizeWarningLimit: 2000 } },
 
