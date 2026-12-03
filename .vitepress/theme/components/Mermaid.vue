@@ -49,4 +49,9 @@ watch(isDark, render)
   max-width: 100%;
   height: auto;
 }
+
+/* Labels are measured at Mermaid's own line height; stop the page's paragraph styles from stretching them */
+.mermaid :deep(p) {
+  line-height: inherit;
+}
 </style>

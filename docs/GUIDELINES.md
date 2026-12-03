@@ -51,6 +51,14 @@ The answer, in two or three sentences.
 - **Define terms once,** in **bold** at the point they're introduced, and use them consistently after that.
 - **Concrete over abstract.** One good example beats a paragraph of description.
 - **Callouts sparingly:** `::: tip` for a practical insight, `::: warning` for a common mistake or misconception. At most a few per chapter.
+- **Material from outside the book** goes in an `::: info Added context` callout (neutral grey), so it is never mistaken for the book's content. Approved notes mark it as a blockquote starting with `> **Added context:**`; convert each one to the callout, keeping the text after the label unchanged:
+
+  ```md
+  ::: info Added context
+  The added explanation.
+  :::
+  ```
+- **Revision questions** written as `Q:` / `A:` pairs are converted to the `::: details` format below, with the question as the summary.
 - **Code** only when it clarifies a concept (a prompt template, a short pseudocode loop), always with a language tag.
 
 ## Visual explanations

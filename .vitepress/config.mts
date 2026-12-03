@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress'
 // The single source of truth for chapter order, titles and status.
 // Set `ready: true` when a chapter's approved notes are published.
 const chapters = [
-  { number: 1, title: 'Introduction to Building AI Applications with Foundation Models', slug: '01-introduction', ready: false },
+  { number: 1, title: 'Introduction to Building AI Applications with Foundation Models', slug: '01-introduction', ready: true },
   { number: 2, title: 'Understanding Foundation Models', slug: '02-understanding-foundation-models', ready: false },
   { number: 3, title: 'Evaluation Methodology', slug: '03-evaluation-methodology', ready: false },
   { number: 4, title: 'Evaluate AI Systems', slug: '04-evaluate-ai-systems', ready: false },
