@@ -56,7 +56,7 @@ We get this by restyling VitePress's default theme through CSS variables in `.vi
 ## Interactions
 
 - Keep the interactions VitePress provides: theme toggle, search, collapsible sidebar, outline, previous/next links and `details` blocks.
-- On desktop the sidebar can be hidden with a quiet icon button and resized by dragging its right edge. The edge shows only a thin neutral line on hover, focus or drag. Both choices are remembered.
+- On desktop the sidebar can be hidden with a quiet icon button and resized by dragging its right edge. The "On this page" outline works the same way from the right: an icon button at the end of the navbar, and a drag handle on its divider line. The edges show only a thin neutral line on hover, focus or drag. All choices are remembered.
 - Add an interaction only when it helps understanding (for example a step-through of a process), never for decoration.
 - Motion is minimal: 150 ms colour or background transitions on hover, with one easing curve. No animated entrances, scaling, parallax or auto-playing effects.
 

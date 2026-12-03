@@ -24,6 +24,7 @@ async function render() {
       primaryTextColor: v('--vp-c-text-1'),
       primaryBorderColor: v('--vp-c-border'),
       lineColor: v('--vp-c-text-3'),
+      edgeLabelBackground: v('--vp-c-bg-soft'),
       fontSize: '14px'
     }
   })
@@ -53,5 +54,18 @@ watch(isDark, render)
 /* Labels are measured at Mermaid's own line height; stop the page's paragraph styles from stretching them */
 .mermaid :deep(p) {
   line-height: inherit;
+}
+
+/* Give edge labels breathing room. Mermaid sizes the label box to the bare text, so the
+   padding is drawn outside that box (negative margins keep the text centred on the line). */
+.mermaid :deep(.edgeLabel foreignObject) {
+  overflow: visible;
+}
+
+.mermaid :deep(.labelBkg .edgeLabel) {
+  display: inline-block;
+  margin: -3px -8px;
+  padding: 3px 8px;
+  border-radius: 6px;
 }
 </style>

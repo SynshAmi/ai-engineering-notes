@@ -61,11 +61,15 @@ notes/*.md ──► VitePress (markdown-it + Shiki + Vue) ──► static HTML
 ## Navigation
 
 - **Sidebar:** all 10 chapters in book order, with monospace numbers, unwritten chapters slightly muted, and neutral rounded row highlights for hover and the current chapter. VitePress colours its hover and active states with `--vp-c-brand-*`, so `style.css` points those variables at the text colour and uses its own `--accent` for links and tips. On desktop (960 px and wider) it is anchored to the left edge at every screen width, and:
-  - `SidebarToggle.vue` hides and reopens it (a button at the start of the navbar, labelled for screen readers, with the content re-centring across the full width while hidden);
-  - `SidebarResizer.vue` is a drag handle on its right edge (220–420 px, default 272 px), also adjustable with the arrow keys when focused.
+  - `SidebarToggle.vue` (`side="left"`) hides and reopens it (a button at the start of the navbar, labelled for screen readers, with the content re-centring across the full width while hidden);
+  - `SidebarResizer.vue` (`side="left"`) is a drag handle on its right edge (220–420 px, default 272 px), also adjustable with the arrow keys when focused.
 
   Both states live in the `--vp-sidebar-width` variable and a `sidebar-collapsed` class on `<html>`, and are remembered in `localStorage`. On mobile it collapses into VitePress's menu as before; the controls are hidden there.
-- **Outline:** an "On this page" list of each chapter's `##` and `###` headings, shown on wide screens. On pages with no such headings (the chapter stubs), the empty outline column is hidden so the text is centred.
+- **Outline:** an "On this page" list of each chapter's `##` and `###` headings, shown on wide screens (1280 px and wider). On pages with no such headings (the chapter stubs), the empty outline column is hidden so the text is centred. On pages that have one, it mirrors the sidebar's controls:
+  - `SidebarToggle.vue` (`side="right"`) at the end of the navbar hides and reopens it;
+  - `SidebarResizer.vue` (`side="right"`), placed in the default layout's `aside-top` slot, is a drag handle on the outline's divider line (180–360 px, default 224 px, stored in `--outline-width`).
+
+  VitePress pins the outline panel at a fixed 224 px; `style.css` makes it sticky so it follows the column's width, and lets the column shrink when the screen is too narrow for the chosen width. The state lives in an `outline-collapsed` class on `<html>` and in `localStorage`.
 - **Previous/next links** at the bottom of each chapter, in book order.
 - **Home page:** a short introduction and the chapter list with each chapter's status.
 
@@ -82,7 +86,7 @@ VitePress's built-in appearance switch: it follows the system setting by default
 Preference order, simplest first:
 
 1. **Markdown tables** for comparisons and trade-offs.
-2. **Mermaid** for flows, pipelines and simple architectures. A fenced code block marked `mermaid` is turned into a small `Mermaid.vue` component, which loads the Mermaid library only on pages that contain a diagram, draws it with Mermaid's `base` theme using the site's own colour variables, and re-renders when the theme changes.
+2. **Mermaid** for flows, pipelines and simple architectures. A fenced code block marked `mermaid` is turned into a small `Mermaid.vue` component, which loads the Mermaid library only on pages that contain a diagram, draws it with Mermaid's `base` theme using the site's own colour variables, and re-renders when the theme changes. The component also keeps the page's paragraph styles from stretching (and clipping) multi-line labels, and gives edge labels a little padding.
 3. **Images** (SVG preferred, PNG otherwise) for visuals Mermaid cannot express well. They must be my own drawings, never copied from the book.
 4. **Small Vue components** only when an interactive explanation clearly teaches something the options above cannot. Each one lives in `.vitepress/theme/components/` and serves a specific chapter's need.
 

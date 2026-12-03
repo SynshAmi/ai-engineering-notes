@@ -402,7 +402,35 @@
   border-color: var(--vp-c-text-3);
 }
 
-/* Pages with no headings (e.g. chapter stubs) have an empty outline column; drop it so the text is centred */
-.VPDoc .container .aside:not(:has(.has-outline)) {
+/* Pages with no headings (e.g. chapter stubs) have an empty outline column, and the outline
+   can be hidden; in both cases drop the column so the text is centred */
+.VPDoc .container .aside:not(:has(.has-outline)),
+html.outline-collapsed .VPDoc .container .aside {
   display: none;
+}
+
+/* "On this page" outline (wide screens): its width (--outline-width) can be dragged.
+   VitePress pins the outline at a fixed 224px; making it sticky lets it follow the column's width,
+   which also shrinks gracefully when the screen is too narrow for the chosen width. */
+:root {
+  --outline-width: 224px;
+}
+
+@media (min-width: 1280px) {
+  .VPDoc .container .aside {
+    min-width: 0;
+    max-width: calc(var(--outline-width) + 32px);
+  }
+
+  /* The column starts below the navbar and page padding; pull the sticky panel up by the same
+     amount so the outline sits exactly where VitePress puts it */
+  .VPDoc .aside .aside-container {
+    position: sticky;
+    margin-top: calc(-1 * (var(--vp-nav-height) + 48px));
+    width: 100%;
+  }
+
+  .VPDoc .aside .aside-curtain {
+    width: var(--outline-width);
+  }
 }

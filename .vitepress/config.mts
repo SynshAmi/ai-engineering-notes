@@ -24,14 +24,17 @@ export default defineConfig({
   description: 'Personal revision notes on AI Engineering by Chip Huyen',
   cleanUrls: true,
 
-  // Restore the saved sidebar width and collapsed state before the first paint, so the layout doesn't jump.
+  // Restore the saved sidebar and outline widths and collapsed states before the first paint,
+  // so the layout doesn't jump. Limits match SidebarResizer.vue.
   head: [
     [
       'script',
       {},
-      `try{var d=document.documentElement,w=+localStorage.getItem('sidebar-width');` +
+      `try{var d=document.documentElement,s=localStorage,w=+s.getItem('sidebar-width'),o=+s.getItem('outline-width');` +
         `if(w>=220&&w<=420)d.style.setProperty('--vp-sidebar-width',w+'px');` +
-        `if(localStorage.getItem('sidebar-collapsed')==='true')d.classList.add('sidebar-collapsed')}catch(e){}`
+        `if(o>=180&&o<=360)d.style.setProperty('--outline-width',o+'px');` +
+        `if(s.getItem('sidebar-collapsed')==='true')d.classList.add('sidebar-collapsed');` +
+        `if(s.getItem('outline-collapsed')==='true')d.classList.add('outline-collapsed')}catch(e){}`
     ]
   ],
 

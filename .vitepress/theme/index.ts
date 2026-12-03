@@ -10,8 +10,10 @@ export default {
   extends: DefaultTheme,
   Layout: () =>
     h(DefaultTheme.Layout, null, {
-      'nav-bar-content-before': () => h(SidebarToggle),
-      'layout-bottom': () => h(SidebarResizer)
+      'nav-bar-content-before': () => h(SidebarToggle, { side: 'left' }),
+      'nav-bar-content-after': () => h(SidebarToggle, { side: 'right' }),
+      'layout-bottom': () => h(SidebarResizer, { side: 'left' }),
+      'aside-top': () => h(SidebarResizer, { side: 'right' })
     }),
   enhanceApp({ app }) {
     app.component('Mermaid', Mermaid)
