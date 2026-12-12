@@ -43,7 +43,7 @@ ai-engineering-notes/
 │   └── theme/
 │       ├── index.ts          # extends the default theme
 │       ├── style.css         # custom styling
-│       └── components/       # Mermaid.vue, SidebarToggle.vue, SidebarResizer.vue
+│       └── components/       # Mermaid.vue, SidebarToggle.vue, SidebarResizer.vue, OutlineFollow.vue
 └── notes/                    # published site content
     ├── index.md              # home page with the chapter list
     ├── chapters/             # one file per chapter (01 to 10)

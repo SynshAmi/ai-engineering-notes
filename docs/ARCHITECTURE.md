@@ -67,7 +67,8 @@ notes/*.md ──► VitePress (markdown-it + Shiki + Vue) ──► static HTML
   Both states live in the `--vp-sidebar-width` variable and a `sidebar-collapsed` class on `<html>`, and are remembered in `localStorage`. On mobile it collapses into VitePress's menu as before; the controls are hidden there.
 - **Outline:** an "On this page" list of each chapter's `##` and `###` headings, shown on wide screens (1280 px and wider). On pages with no such headings (the chapter stubs), the empty outline column is hidden so the text is centred. On pages that have one, it mirrors the sidebar's controls:
   - `SidebarToggle.vue` (`side="right"`) at the end of the navbar hides and reopens it;
-  - `SidebarResizer.vue` (`side="right"`), placed in the default layout's `aside-top` slot, is a drag handle on the outline's divider line (180–360 px, default 224 px, stored in `--outline-width`).
+  - `SidebarResizer.vue` (`side="right"`), placed in the default layout's `aside-top` slot, is a drag handle on the outline's divider line (180–360 px, default 224 px, stored in `--outline-width`);
+  - `OutlineFollow.vue`, in the same slot, scrolls a long outline so the active section stays in view while reading.
 
   VitePress pins the outline panel at a fixed 224 px; `style.css` makes it sticky so it follows the column's width, and lets the column shrink when the screen is too narrow for the chosen width. The state lives in an `outline-collapsed` class on `<html>` and in `localStorage`.
 - **Previous/next links** at the bottom of each chapter, in book order.
