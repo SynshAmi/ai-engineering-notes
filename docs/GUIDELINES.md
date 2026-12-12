@@ -30,11 +30,11 @@ One `#` heading in the form `Chapter N. <Book title>` (as in the stub), followed
 | `## <Concept sections>` | One `##` section per major idea, named after the idea itself (for example `## Retrieval-augmented generation`). Use `###` for sub-ideas. Never go deeper than `###`. |
 | `## Engineering insights` | Trade-offs, practical lessons and decisions an engineer would face. |
 | `## Key takeaways` | 3–7 bullets worth remembering a year from now. |
-| `## Revision questions` | Questions with answers hidden in `::: details` blocks. |
+| `## Interview questions` | Questions with answers hidden in `::: details` blocks. |
 
 Not every chapter needs every section. Keep the order so that chapters feel consistent.
 
-Revision question format:
+Interview question format:
 
 ```md
 ::: details What problem does RAG solve?
@@ -58,7 +58,7 @@ The answer, in two or three sentences.
   The added explanation.
   :::
   ```
-- **Revision questions** written as `Q:` / `A:` pairs are converted to the `::: details` format below, with the question as the summary.
+- **Interview questions** written as `Q:` / `A:` pairs are converted to the `::: details` format below, with the question as the summary.
 - **Code** only when it clarifies a concept (a prompt template, a short pseudocode loop), always with a language tag.
 
 ## Visual explanations
