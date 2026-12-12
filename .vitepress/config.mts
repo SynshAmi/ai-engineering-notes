@@ -4,7 +4,7 @@ import { defineConfig } from 'vitepress'
 // Set `ready: true` when a chapter's approved notes are published.
 const chapters = [
   { number: 1, title: 'Introduction to Building AI Applications with Foundation Models', slug: '01-introduction', ready: true },
-  { number: 2, title: 'Understanding Foundation Models', slug: '02-understanding-foundation-models', ready: false },
+  { number: 2, title: 'Understanding Foundation Models', slug: '02-understanding-foundation-models', ready: true },
   { number: 3, title: 'Evaluation Methodology', slug: '03-evaluation-methodology', ready: false },
   { number: 4, title: 'Evaluate AI Systems', slug: '04-evaluate-ai-systems', ready: false },
   { number: 5, title: 'Prompt Engineering', slug: '05-prompt-engineering', ready: false },
