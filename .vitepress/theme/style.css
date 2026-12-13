@@ -108,6 +108,11 @@
   letter-spacing: 0;
 }
 
+/* VitePress shifts the h2 "#" anchor down to match its 24px top padding, which we removed */
+.vp-doc h2 .header-anchor {
+  top: 0;
+}
+
 .vp-doc h3 {
   margin: 32px 0 8px;
   font-size: 18px;
